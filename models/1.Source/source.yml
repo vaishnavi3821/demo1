@@ -1,0 +1,16 @@
+version: 2
+ 
+sources:
+  - name: workday_procurement_sources
+    description: Workday Procurement source tables from data lake
+    database:  |
+      {%- if  target.name == "dev" -%} CHROMA
+      {%- elif target.name == "qa"  -%} CHROMA
+      {%- elif target.name == "uat"  -%} CHROMA
+      {%- elif target.name == "prod"  -%}  CHROMA
+      {%- else -%} invalid_database
+      {%- endif -%}
+    schema: STG
+    tables:
+      - name:  STG_PRODUCT
+        description: Customized purchase order data with line-level details
